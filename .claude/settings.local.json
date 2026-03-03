@@ -1,0 +1,83 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(pom.xml)",
+      "Read(README.md)",
+      "Read(src/**)",
+      "Grep",
+      "Glob",
+      "LS",
+
+      "Bash(mvn:-version)",
+      "Bash(mvn:compile:*)",
+      "Bash(mvn:package:*)",
+      "Bash(mvn:test:*)",
+      "Bash(mvn:dependency:tree)",
+
+      "WebFetch(domain:mvnrepository.com)",
+      "WebFetch(domain:repo.maven.apache.org)",
+      "WebFetch(domain:github.com)"
+    ],
+    "deny": [
+      "Read(./.env*)",
+      "Read(~/.ssh/**)",
+      "Read(/etc/passwd)",
+      "Bash(rm:*)",
+      "Bash(sudo:*)",
+      "Bash(git:push:*)",
+      "Edit(**/pom.xml)",
+      "Write(**/pom.xml)",
+      "MultiEdit(**/pom.xml)"
+    ],
+    "ask": [
+      "Write",
+      "Edit",
+      "MultiEdit",
+      "Bash(mvn:clean)",
+      "Bash(mvn:install)",
+      "Bash(git:add:*)",
+      "Bash(git:commit:*)"
+    ],
+    "defaultMode": "default"
+  },
+  "sandbox": {
+    "autoAllowBashIfSandboxed": false,
+    "enabled": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check_main_branch.py"
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/forbid_pom_edit.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mvn -q -DskipTests compile"
+          },
+          {
+            "type": "command",
+            "command": "mvn -q test"
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/forbid_println.py"
+          }
+        ]
+      }
+    ]
+  }
+}

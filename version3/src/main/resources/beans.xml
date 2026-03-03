@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<beans>
+    <bean id = "aservice1" class = "com.minis.test.AServiceImpl">
+        <constructor-arg type="String" name="name" value="abc"/>
+        <constructor-arg type="int" name="age" value="3"/>
+    </bean>
+
+    <bean id = "aservice2" class = "com.minis.test.AServiceImpl">
+        <property name="name" value="pcc"/>
+        <property name="age" value="30"/>
+    </bean>
+</beans>

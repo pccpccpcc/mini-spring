@@ -1,0 +1,11 @@
+com/minis/core/Resource.class
+com/minis/beans/BeansException.class
+com/minis/test/Test1.class
+com/minis/beans/XmlBeanDefinitionReader.class
+com/minis/beans/SimpleBeanFactory.class
+com/minis/context/ClassPathXmlApplicationContext.class
+com/minis/core/ClassPathXmlResource.class
+com/minis/test/AServiceImpl.class
+com/minis/test/AService.class
+com/minis/beans/BeanFactory.class
+com/minis/beans/BeanDefinition.class
